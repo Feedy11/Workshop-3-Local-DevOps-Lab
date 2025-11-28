@@ -1,0 +1,13 @@
+when:
+  event: push
+
+steps:
+  build:
+    image: docker:24-dind
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    commands:
+      - docker build -t localhost:5000/sample-service:${CI_COMMIT_SHA} .
+      - docker push localhost:5000/sample-service:${CI_COMMIT_SHA}
+      - docker tag localhost:5000/sample-service:${CI_COMMIT_SHA} localhost:5000/sample-service:latest
+      - docker push localhost:5000/sample-service:latest
